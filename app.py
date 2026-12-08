@@ -987,11 +987,17 @@ def build_arcade_html(
     music_enabled: bool = True,
     sfx_enabled: bool = True,
     show_log: bool = False,
+    brand_icon_src: str = "",
 ) -> str:
     sea_class = THEME_CLASS_MAP.get(theme_name, "sea-teal")
     music_js = "true" if music_enabled else "false"
     sfx_js = "true" if sfx_enabled else "false"
     log_cls = "log-box show" if show_log else "log-box"
+    brand_icon_html = (
+        f'<img src="{brand_icon_src}" alt="Battleship icon" />'
+        if brand_icon_src
+        else "⚓"
+    )
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1038,10 +1044,12 @@ def build_arcade_html(
   }}
   .brand {{ display: flex; align-items: center; gap: 9px; }}
   .brand-icon {{
-    width: 32px; height: 32px; border-radius: 8px;
+    width: 34px; height: 34px; border-radius: 8px; overflow: hidden;
     background: linear-gradient(135deg, #f0b443, #a86512); color: #1b1000;
+    border: 1px solid rgba(255, 224, 154, 0.65);
     font-size: 16px; font-weight: 900; display: flex; align-items: center; justify-content: center;
   }}
+  .brand-icon img {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
   .brand-title {{ font-size: 15px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; }}
   .brand-sub {{ font-size: 11px; color: var(--text-dim); }}
 
@@ -1216,7 +1224,7 @@ def build_arcade_html(
   <div class="hud">
     <div class="hud-top">
       <div class="brand">
-        <div class="brand-icon">⚓</div>
+        <div class="brand-icon">{brand_icon_html}</div>
         <div>
           <div class="brand-title">BATTLESHIP</div>
           <div class="brand-sub">One shared sea · 4 hidden ships · Most hits wins</div>
@@ -1601,10 +1609,16 @@ def build_arcade_html(
 
 # ==================== app.py ====================
 ASSETS_DIR = Path(__file__).parent / "assets"
+APP_ICON_PATH = ASSETS_DIR / "app_icon.png"
+_PAGE_ICON = (
+    str(APP_ICON_PATH)
+    if APP_ICON_PATH.exists()
+    else (str(ASSETS_DIR / "battleship.jpg") if (ASSETS_DIR / "battleship.jpg").exists() else "⚓")
+)
 
 st.set_page_config(
     page_title="Battleship — Captain vs. General",
-    page_icon="⚓",
+    page_icon=_PAGE_ICON,
     layout="wide",
     initial_sidebar_state="collapsed",
 )
@@ -1620,6 +1634,7 @@ def get_room_manager() -> RoomManager:
 def load_encoded_assets() -> Dict[str, str]:
     """Load and base64-encode the original 2023 artwork once."""
     files = {
+        "icon": ("app_icon.png", "image/png"),
         "banner": ("battleship.jpg", "image/jpeg"),
         "C": ("c_upper.png", "image/png"),
         "c": ("c_lower.png", "image/png"),
@@ -2425,6 +2440,7 @@ def main() -> None:
                 music_enabled=st.session_state["music_enabled"],
                 sfx_enabled=st.session_state["sfx_enabled"],
                 show_log=st.session_state["show_protocol"],
+                brand_icon_src=assets.get("icon", ""),
             ),
             height=900,
             scrolling=False,

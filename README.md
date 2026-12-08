@@ -1,37 +1,30 @@
-# ⚓ Battleship Game — General vs Captain
+# Battleship — Captain vs. General (Python + Streamlit Web Edition)
 
-An interactive **6×6 Battleship** web application built with **Streamlit**, evolved from the original PyQt5 **General (`G`) vs Captain (`C`)** naval combat assignment (`legacy/final_system_beta.py`).
+A full Python web adaptation of the 2023 PyQt5 Battleship assignment (`final_system_beta.py`), built with **Streamlit** for easy deployment on **Streamlit Community Cloud**.
 
-## ✨ Features
+## What Was Preserved from the 2023 Game
+- **Exact 6×6 Shared-Board Rules (`0–5, 0–5`):** **Captain (`C`)** and **General (`G`)** take turns firing on the same hidden fleet (Battleship 4, Cruiser 3, Destroyer 2, Submarine 1 — 10 total ship cells).
+- **Hit & Miss Markers:** Hits add `+1` point and mark uppercase **`C`** / **`G`**; misses mark lowercase **`c`** / **`g`** — with an optional **2023 Icons** toggle to render the original `c_upper.png`, `c_lower.png`, `g_upper.png`, and `g_lower.png` assets.
+- **Background Color Themes:** Honors the original `#419399` Ocean Teal default alongside Rose Coral (Pink) and Battleship Gray.
+- **Server Message Log & Wire Protocol:** Live combat log with an optional **Wire Log** toggle revealing the original 2023 protocol strings (`new game`, `valid move,C,x,y,cap,gen`, `invalid move`, `game over`, `play again`, `exit game`).
+- **Field Manual & Play Again Prompt:** Brings the original stubbed `Manual` button and `Do You Want To Play Again?` dialog to the web.
 
-- **Solo vs AI**: Play as General (`G`) against Captain AI (`C`) with **Ensign** (random) and **Admiral** (Hunt & Target) difficulty levels.
-- **Local 2-Player (Pass & Play)**: Two commanders share one screen and alternate turns.
-- **Online 2-Player Room (`?room=XXXX`)**:
-  - Create a room to receive a 4-character **Room Code** (e.g. `K7M4`).
-  - Share your deployed link with `?room=XXXX` appended so a friend joins straight into the open seat!
-  - Live auto-sync every 2 seconds, turn locking, live battle feed, spectator mode, and one-click rematches.
-- **Classic Rules & Themes**:
-  - Hidden 4-ship fleet on a shared 6×6 grid (Battleship 4, Cruiser 3, Destroyer 2, Submarine 1 = 10 target cells).
-  - Hits score `+1` and mark **UPPERCASE** (`G` / `C`); misses mark **lowercase** (`g` / `c`).
-  - Four selectable themes including the original `#419399` **Naval Teal**, **Deep Radar**, **Rose Quartz (Pink)**, and **Battleship Gray**.
+## Two-Player Modes
+1. **Local 2-Player (Same Screen):** Play immediately on one device with Captain (`C`) and General (`G`) alternating clicks.
+2. **Online 2-Player Room:** Create a 4-character room code as **Captain (`C`)** and share the code (or `?room=CODE` URL) so Player 2 can join as **General (`G`)** from another browser or device, synced automatically every ~1.2 seconds.
 
-## 🚀 Run Locally
-
+## Run Locally
 ```bash
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-## ☁️ Deploy Live on Streamlit Community Cloud
-
-1. Open [share.streamlit.io](https://share.streamlit.io) → **Create app**
-2. **Repository:** `Basetsana-in-tech/Battleship-Game`
-3. **Branch:** `main`
-4. **Main file path:** `app.py`
-5. Click **Deploy** — you'll get a public `.streamlit.app` URL where you can switch to **Online 2-Player Room** and share a Room Code (`?room=XXXX`) with a friend!
-
-## 🧪 Run Tests
-
+## Run Tests
 ```bash
-python3 -m unittest discover -s tests -v
+pytest
 ```
+
+## Deploy to Streamlit Community Cloud
+1. Push this folder (`battleship-streamlit`) to a GitHub repository.
+2. Go to [share.streamlit.io](https://share.streamlit.io), select the repository, and set the main file path to `app.py`.
+3. Click **Deploy** — Streamlit Cloud will install `requirements.txt` and host the live 2-player app automatically.
